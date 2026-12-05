@@ -7,7 +7,7 @@ This is Week 2 of my Martech build series, where I build martech product feature
 **The problem:** an online retailer treats every customer the same. Discounts go to people who would buy anyway, and valuable customers who are slipping away get ignored.
 **The approach:** score every customer on **R**ecency, **F**requency and **M**onetary value, group them into 7 segments, and give each segment its own action, channel, budget and success metric.
 
-> Week 1's churn work predicted *who* will leave. RFM adds *how much each customer is worth saving*.
+> My earlier churn models (Waze, KKBox) predicted *who* will leave. RFM adds *how much each customer is worth saving*.
 
 Everything is in one notebook: [`rfm.ipynb`](rfm.ipynb).
 
