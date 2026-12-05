@@ -2,7 +2,7 @@
 
 **Find out which customers to treat differently, using nothing but purchase history. No machine learning needed.**
 
-This is Week 2 of my Martech build series, where I build martech product features as a PM to understand the product decisions behind them.
+This is Week 1 of my Martech build series, where I build martech product features as a PM to understand the product decisions behind them.
 
 **The problem:** an online retailer treats every customer the same. Discounts go to people who would buy anyway, and valuable customers who are slipping away get ignored.
 **The approach:** score every customer on **R**ecency, **F**requency and **M**onetary value, group them into 7 segments, and give each segment its own action, channel, budget and success metric.
@@ -141,11 +141,13 @@ The first run reads the Excel file (about 2 minutes) and saves a fast parquet co
 ```
 rfm-segmentation/
 ├── rfm.ipynb              ← the whole analysis, steps 0–8
+├── make_carousel.py       ← builds the LinkedIn carousel PDF from the outputs
 ├── requirements.txt
 ├── outputs/
 │   ├── 01_treemap_customers_vs_revenue.png
 │   ├── 02_heatmap_recency_x_frequency.png
 │   ├── 03_segment_action_table.png
+│   ├── rfm_carousel.pdf       ← the 11-page carousel: the whole story in slides
 │   ├── segment_profile.csv    ← % customers, % revenue, avg/median R/F/M per segment
 │   └── segment_actions.csv    ← action, channel, budget, success metric per segment
 └── data/                  ← you add the dataset here (git-ignored)
@@ -158,7 +160,7 @@ rfm-segmentation/
 - **One retailer, one year, one snapshot date.** Thresholds such as 30, 90 and 240 days fit this business; yours will differ.
 - **A mix of wholesale and retail buyers.** The biggest accounts look like wholesalers. A real CRM would probably segment B2B and B2C separately.
 - **Revenue, not margin.** M doesn't know which orders were profitable.
-- **The actions aren't tested yet.** The PM table is a plan. Each action needs a holdout test (see Week 1's A/B calculator) before anyone can say it works.
+- **The actions aren't tested yet.** The PM table is a plan. Each action needs a holdout test (see my [A/B test calculator](https://github.com/danish13-stack/ab-test-calculator)) before anyone can say it works.
 
 ---
 
