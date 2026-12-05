@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.claude/
+
+# Raw dataset (UCI Online Retail II, ~45 MB): download into data/, not committed
+data/
+
+# Personal post drafts (kept local)
+post_notes.md
