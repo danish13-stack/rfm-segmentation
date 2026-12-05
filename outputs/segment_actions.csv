@@ -1,0 +1,8 @@
+segment,customers,pct_cust,pct_rev,action,channel,budget_priority,success_metric
+Champions,581,13.7,60.7,"Recognition, early access, referral ask. No discounts",Email · account manager for top 50,"Low cost, protect",12-mo retention; less discount £ per Champion
+Loyal,1109,26.2,21.5,Cross-sell bundles; loyalty tier to reach Champion,Email · on-site recommendations,Medium-high,% moving up to Champions; avg order value
+Promising,707,16.7,5.6,Next-order nudge built on first basket,Automated email flow,Medium,% reaching 3+ orders within 90 days
+New,477,11.2,2.0,Welcome series; small 2nd-order incentive,Welcome email flow,Low-medium,2nd-order rate within 60 days
+At Risk,432,10.2,3.9,Personalised win-back; incentive only if M above median,Email · paid retargeting,Medium,Reactivation rate vs holdout
+Can't Lose,58,1.4,2.7,"Personal outreach: find out why, then a real offer",Phone / personal email,HIGHEST per head,Revenue recovered in 60 days vs holdout
+Hibernating/Lost,876,20.7,3.6,"One low-cost re-engagement email, then suppress",Single email → suppression list,Lowest,Cost per reactivation; unsubscribe rate
