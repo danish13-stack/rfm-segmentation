@@ -147,7 +147,7 @@ rfm-segmentation/
 │   ├── 01_treemap_customers_vs_revenue.png
 │   ├── 02_heatmap_recency_x_frequency.png
 │   ├── 03_segment_action_table.png
-│   ├── rfm_carousel.pdf       ← the 11-page carousel: the whole story in slides
+│   ├── rfm_carousel.pdf       ← the 10-page carousel: the whole story in slides
 │   ├── segment_profile.csv    ← % customers, % revenue, avg/median R/F/M per segment
 │   └── segment_actions.csv    ← action, channel, budget, success metric per segment
 └── data/                  ← you add the dataset here (git-ignored)

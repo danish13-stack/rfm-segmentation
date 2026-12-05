@@ -65,14 +65,21 @@ def progress(fig, n, total, on_dark=False):
 
 # ---------------------------------------------------------------- slides
 def cover(fig):
+    """The hook: a provocative claim, one picture that proves it, and a reason to swipe."""
     dark(fig)
-    pill(fig, "RFM segmentation", 0.08, 0.90, ORANGE)
-    fig.text(0.08, 0.84, "Give every\ncustomer\n10% off?", fontsize=64, fontweight="bold", color="white",
-             va="top", linespacing=1.02)
-    fig.text(0.075, 0.49, "61%", fontsize=150, fontweight="bold", color=ORANGE, va="top")
-    body(fig, "of that discount goes to customers\nwho'd buy anyway.", 0.275, size=22, color="white")
-    rect(fig, 0.08, 0.095, 0.25, 0.05, "white", r=0.025)
-    fig.text(0.205, 0.12, "Swipe  →", fontsize=15, fontweight="bold", color=NAVY, ha="center", va="center")
+    pill(fig, "\"10% off for everyone!\"", 0.08, 0.90, ORANGE, size=12)
+    fig.text(0.08, 0.845, "You're paying\nyour best\ncustomers\nto shop.", fontsize=60, fontweight="bold",
+             color="white", va="top", linespacing=1.0)
+    # one bar = the whole discount budget; the orange part goes to people who'd buy anyway
+    y, h, split = 0.33, 0.085, 0.61
+    rect(fig, 0.08, y, 0.84, h, "#2b4f86", r=0.016)
+    rect(fig, 0.08, y, 0.84 * split, h, ORANGE, r=0.016)
+    fig.text(0.11, y + h / 2, "61%", fontsize=40, fontweight="bold", color="white", va="center")
+    fig.text(0.08 + 0.84 * split + 0.025, y + h / 2, "39%", fontsize=22, fontweight="bold", color=MIST, va="center")
+    body(fig, "of the discount goes to customers\nwho'd have bought anyway.", y - 0.02, size=17, color="white")
+    fig.text(0.08, 0.175, "Here's who really deserves it.", fontsize=21, fontweight="bold", color=ORANGE, va="top")
+    rect(fig, 0.08, 0.075, 0.25, 0.05, "white", r=0.025)
+    fig.text(0.205, 0.1, "Swipe  →", fontsize=15, fontweight="bold", color=NAVY, ha="center", va="center")
 
 
 def problem(fig):
@@ -165,28 +172,6 @@ def rules(fig):
               "So: rules on raw order counts.", 0.17, size=13.5, color=INK2)
 
 
-def kmeans(fig):
-    big_index(fig, "03", TINT_BLUE)
-    pill(fig, "Lesson 3", 0.08, 0.90, BLUE_DK)
-    title(fig, "K-means: a great check,\na bad decision-maker", size=32)
-    rows = [("✓", "Agreed at the extremes", "Lost customers formed an 88%-pure cluster.", BLUE_DK, TINT_BLUE),
-            ("★", "Found something new", "A VIP tier inside Champions:\n5% of customers = 45% of revenue.", BLUE, TINT_BLUE),
-            ("✗", "Missed what matters", "The 58 \"Can't Lose\" customers vanished into\nbigger clusters. Small ≠ unimportant.", ORANGE, TINT_ORANGE)]
-    y = 0.655
-    for icon, head, text, col, fill in rows:
-        h = 0.10 + 0.03 * text.count("\n")
-        rect(fig, 0.08, y - h, 0.84, h, fill, r=0.018)
-        rect(fig, 0.08, y - h, 0.014, h, col, r=0.007)
-        fig.patches.append(Circle((0.155, y - h / 2), 0.034, transform=fig.transFigure, facecolor=col))
-        fig.text(0.155, y - h / 2, icon, fontsize=22, color="white", ha="center", va="center", fontweight="bold")
-        fig.text(0.22, y - 0.022, head, fontsize=17, fontweight="bold", color=col, va="top")
-        fig.text(0.22, y - 0.062, text, fontsize=14, color=INK2, va="top", linespacing=1.4)
-        y -= h + 0.03
-    rect(fig, 0.08, 0.10, 0.84, 0.07, NAVY, r=0.016)
-    fig.text(0.5, 0.135, "Rules drive the actions. Clustering checks them.", fontsize=15, fontweight="bold",
-             color="white", ha="center", va="center")
-
-
 def pm_calls(fig):
     pill(fig, "The PM calls", 0.08, 0.90, BLUE_DK)
     title(fig, "5 decisions the data\ncouldn't make for me")
@@ -230,11 +215,12 @@ def image_slide(path, label):
 for f in (cover, gotcha, cta):
     f.on_dark = True
 
-# hook → problem → data → lesson 1 → result charts → lessons 2–3 → actions → PM calls → CTA
+# 10 pages: hook → problem → data → lesson 1 → result charts → lesson 2 → actions → PM calls → CTA
+# (the K-means check stays in the notebook; it's too technical for this audience)
 ORDER = [cover, problem, data, gotcha,
          image_slide(OUT / "01_treemap_customers_vs_revenue.png", "Who brings in the money"),
          image_slide(OUT / "02_heatmap_recency_x_frequency.png", "Where it sits"),
-         rules, kmeans,
+         rules,
          image_slide(OUT / "03_segment_action_table.png", "What each segment gets"),
          pm_calls, cta]
 
